@@ -29,21 +29,25 @@ The eleven single-contig assemblies share the same gene order. In *Phyllodytes m
 
 We sampled one individual per species at RPPN Estação Veracel in Porto Seguro, Bahia, Brazil. The Zoological Collection of the Universidade Federal do Sul da Bahia (UFSB) houses the vouchers.
 
-| Species | Family | Voucher | Length (bp) | A+T (%) | Structure |
-|---|---|---:|---:|---:|---|
-| *Sphaenorhynchus palustris* | Hylidae | 79 | 18,199 | 63.9 | Circular |
-| *Nyctimantis brunoi* | Hylidae | 230 | 16,397 | 60.1 | Unresolved |
-| *Trachycephalus mesophaeus* | Hylidae | 211 | 15,953 | 60.3 | Unresolved |
-| *Phyllodytes maculosus* (A) | Hylidae | 283 | 22,006 | 61.3 | Unresolved |
-| *Phyllodytes maculosus* (B) | Hylidae | 283 | 8,026 | 64.3 | Unresolved |
-| *Phyllodytes melanomystax* | Hylidae | 284 | 22,008 | 65.4 | Unresolved |
-| *Thoropa miliaris* | Cycloramphidae | 322 | 16,990 | 62.3 | Unresolved |
-| *Chiasmocleis gnoma* | Microhylidae | 269 | 16,908 | 59.7 | Circular |
-| *Chiasmocleis schubarti* | Microhylidae | 164 | 22,011 | 62.2 | Unresolved |
-| *Chiasmocleis veracruz* | Microhylidae | 348 | 15,860 | 56.6 | Unresolved |
-| *Dasypops schirchi* | Microhylidae | 341 | 16,797 | 58.4 | Circular |
-| *Stereocyclops incrassatus* | Microhylidae | 342 | 16,818 | 56.8 | Circular |
-| *Stereocyclops histrio* | Microhylidae | 355 | 16,832 | 57.4 | Circular |
+### Downloads
+
+Each FASTA file contains the sequence from its paired GenBank record. The two blocks of *Phyllodytes maculosus* are available separately.
+
+| Species | Family | Voucher | Length (bp) | A+T (%) | Structure | Downloads |
+|---|---|---:|---:|---:|---|---|
+| *Sphaenorhynchus palustris* | Hylidae | 79 | 18,199 | 63.9 | Circular | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Sphaenorhynchus_palustris_079.fasta) · [GenBank](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Sphaenorhynchus_palustris_079.gb) |
+| *Nyctimantis brunoi* | Hylidae | 230 | 16,397 | 60.1 | Unresolved | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Nyctimantis_brunoi_230.fasta) · [GenBank](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Nyctimantis_brunoi_230.gb) |
+| *Trachycephalus mesophaeus* | Hylidae | 211 | 15,953 | 60.3 | Unresolved | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Trachycephalus_mesophaeus_211.fasta) · [GenBank](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Trachycephalus_mesophaeus_211.gb) |
+| *Phyllodytes maculosus* (A) | Hylidae | 283 | 22,006 | 61.3 | Unresolved | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Phyllodytes_maculosus_283A.fasta) · [GenBank](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Phyllodytes_maculosus_283A.gb) |
+| *Phyllodytes maculosus* (B) | Hylidae | 283 | 8,026 | 64.3 | Unresolved | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Phyllodytes_maculosus_283B.fasta) · [GenBank](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Phyllodytes_maculosus_283B.gb) |
+| *Phyllodytes melanomystax* | Hylidae | 284 | 22,008 | 65.4 | Unresolved | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Phyllodytes_melanomystax_284.fasta) · [GenBank](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Phyllodytes_melanomystax_284.gb) |
+| *Thoropa miliaris* | Cycloramphidae | 322 | 16,990 | 62.3 | Unresolved | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Thoropa_miliaris_322.fasta) · [GenBank](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Thoropa_miliaris_322.gb) |
+| *Chiasmocleis gnoma* | Microhylidae | 269 | 16,908 | 59.7 | Circular | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Chiasmocleis_gnoma_269.fasta) · [GenBank](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Chiasmocleis_gnoma_269.gb) |
+| *Chiasmocleis schubarti* | Microhylidae | 164 | 22,011 | 62.2 | Unresolved | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Chiasmocleis_schubarti_164.fasta) · [GenBank](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Chiasmocleis_schubarti_164.gb) |
+| *Chiasmocleis veracruz* | Microhylidae | 348 | 15,860 | 56.6 | Unresolved | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Chiasmocleis_veracruz_348.fasta) · [GenBank](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Chiasmocleis_veracruz_348.gb) |
+| *Dasypops schirchi* | Microhylidae | 341 | 16,797 | 58.4 | Circular | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Dasypops_schirchi_341.fasta) · [GenBank](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Dasypops_schirchi_341.gb) |
+| *Stereocyclops incrassatus* | Microhylidae | 342 | 16,818 | 56.8 | Circular | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Stereocyclops_incrassatus_342.fasta) · [GenBank](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Stereocyclops_incrassatus_342.gb) |
+| *Stereocyclops histrio* | Microhylidae | 355 | 16,832 | 57.4 | Circular | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Stereocyclops_histrio_355.fasta) · [GenBank](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/mitogenomes/Stereocyclops_histrio_355.gb) |
 
 Length and A+T content refer to the retained sequence in each row. For unresolved assemblies, repeat copy number or missing sequence may affect estimates of genome size.
 
@@ -58,6 +62,8 @@ Length and A+T content refer to the retained sequence in each row. For unresolve
 ## Data and code availability
 
 The [analysis script guide](scripts/README.md) links each step to its source files, including sample-specific curation, junction validation, comparative analyses and figure generation. The scripts retain the original directory structure and some server-specific paths.
+
+The [downloads](#downloads) include all 13 curated records. The [sequence manifest](curated_versions/CURRENT_VERSIONS.tsv) lists the file paths and SHA-256 checksums for the annotated GenBank files. Identifiers such as `sample079` are local to this study.
 
 We plan to deposit the raw reads in the NCBI Sequence Read Archive and the annotated sequences in GenBank. Accession numbers are pending. Alignments and tree files are available from the corresponding authors on request.
 

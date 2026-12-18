@@ -57,7 +57,9 @@ Length and A+T content refer to the retained sequence in each row. For unresolve
 
 ## Data and code availability
 
-We plan to deposit the raw reads in the NCBI Sequence Read Archive and the annotated sequences in GenBank. Accession numbers are pending. Analysis scripts, alignments and tree files are available from the corresponding authors on request.
+The [analysis script guide](scripts/README.md) links each step to its source files, including sample-specific curation, junction validation, comparative analyses and figure generation. The scripts retain the original directory structure and some server-specific paths.
+
+We plan to deposit the raw reads in the NCBI Sequence Read Archive and the annotated sequences in GenBank. Accession numbers are pending. Alignments and tree files are available from the corresponding authors on request.
 
 ## Contact
 

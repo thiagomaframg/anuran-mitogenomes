@@ -12,11 +12,13 @@ We recovered all **37 mitochondrial genes** in each species using Illumina short
 [Thiago Mafra Batista](https://orcid.org/0000-0002-0755-1206)<sup>1,†</sup>,
 [Isley Karen Rezende Guimarães](https://orcid.org/0009-0005-5439-6973)<sup>2</sup>,
 [Giovana Santana de Melo](https://orcid.org/0009-0006-2881-5860)<sup>2</sup>,
-[Maria Cristina Borges de Brito](https://orcid.org/0009-0009-5231-4961)<sup>2</sup> and
+[Maria Cristina Borges de Brito](https://orcid.org/0009-0009-5231-4961)<sup>2</sup>,
+[Caio Ambrósio Leal-Dutra](https://orcid.org/0000-0003-2059-5382)<sup>3</sup> and
 [Luiz Norberto Weber](https://orcid.org/0000-0001-6639-1022)<sup>2,†</sup>
 
 <sup>1</sup> Ministério da Ciência, Tecnologia e Inovação, Instituto Nacional da Mata Atlântica, Santa Teresa, ES, Brazil<br>
 <sup>2</sup> Centro de Formação em Ciências Ambientais, Universidade Federal do Sul da Bahia, Porto Seguro, BA, Brazil<br>
+<sup>3</sup> Laboratory of Molecular and Computational Biology of Fungi, Institute of Biological Sciences, Federal University of Minas Gerais, Belo Horizonte, MG, Brazil<br>
 <sup>†</sup> [Corresponding authors](#contact)
 
 ## Gene organization

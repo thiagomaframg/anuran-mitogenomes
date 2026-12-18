@@ -1,0 +1,16 @@
+#nexus
+begin sets;
+  charset ND1 = 1-319;
+  charset ND2 = 320-662;
+  charset COX1 = 663-1173;
+  charset COX2 = 1174-1401;
+  charset ATP8 = 1402-1446;
+  charset ATP6 = 1447-1672;
+  charset COX3 = 1673-1932;
+  charset ND3 = 1933-2044;
+  charset ND4L = 2045-2143;
+  charset ND4 = 2144-2594;
+  charset ND5 = 2595-3193;
+  charset ND6 = 3194-3355;
+  charset CYTB = 3356-3671;
+end;

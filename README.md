@@ -4,6 +4,8 @@ Assembly and annotation of mitochondrial genomes from twelve anuran species in t
 
 We recovered all **37 mitochondrial genes** in each species using Illumina short reads. In **five of the twelve species**, reads also spanned the junction between the original contig ends, supporting circularization. Repetitive non-coding regions accounted for much of the structural uncertainty in the other seven assemblies.
 
+[Mitogenomes](#downloads) · [Alignments and trees](#alignments-and-phylogenetic-trees) · [Figures](#figures) · [Analysis scripts](scripts/README.md)
+
 **Manuscript in preparation**<br>
 *Mitochondrial gene completeness and structural resolution in twelve Atlantic Forest anurans sequenced with short reads*
 
@@ -51,6 +53,110 @@ Each FASTA file contains the sequence from its paired GenBank record. The two bl
 
 Length and A+T content refer to the retained sequence in each row. For unresolved assemblies, repeat copy number or missing sequence may affect estimates of genome size.
 
+## Alignments and phylogenetic trees
+
+The main analysis combines our 12 specimens with 80 GenBank records. **Figure 5** shows the maximum-likelihood tree inferred from 13 mitochondrial proteins under the mtZOA+C20+F+G model with the PMSF approximation. The partitioned protein analysis uses the same alignment.
+
+| Analysis | Sites | Alignment | Tree | Partitions (NEXUS) |
+|---|---:|---|---|---|
+| 13 proteins, PMSF | 3,663 | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/aa.fasta) | [Newick](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/aa_pmsf_best.treefile) | Single mixture model |
+| 13 proteins, partitioned | 3,663 | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/aa.fasta) | [Newick](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/aa_best.treefile) | [Input](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/aa.partitions.nex) · [Selected](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/aa.best_scheme.nex) |
+| Codon positions 1 and 2 plus rRNAs | 9,813 | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/nt12.fasta) | [Newick](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/nt12_best.treefile) | [Input](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/nt12.partitions.nex) · [Selected](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/nt12.best_scheme.nex) |
+| All codon positions plus rRNAs | 13,476 | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/nt.fasta) | [Newick](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/nt.treefile) | [Input](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/nt.partitions.nex) · [Selected](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/nt.best_scheme.nex) |
+| All positions plus rRNAs, masking ND6 in voucher 283 | 13,476 | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/nt_no283ND6.fasta) | [Newick](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/nt_no283ND6.treefile) | [Input](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/nt_no283ND6.partitions.nex) · [Selected](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/nt_no283ND6.best_scheme.nex) |
+
+The Newick files retain the original IQ-TREE branch lengths and SH-aLRT/UFBoot support values (%). The figures show the trees rooted on *Xenopus laevis*. In the last matrix, gaps replace the ND6 sequence of *Phyllodytes maculosus* (283), preserving the alignment length.
+
+<details>
+<summary>Individual gene alignments for the 92-taxon analysis</summary>
+
+The first column of downloads contains the original MAFFT alignments. The second contains trimmed nucleotide alignments, with coding sequences aligned by codon. Individual gene files omit taxa missing that gene.
+
+| Gene | MAFFT | Trimmed nucleotides |
+|---|---|---|
+| ND1 | [Protein FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ND1.aa.aln.fasta) | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ND1.trimmed.nt.fasta) |
+| ND2 | [Protein FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ND2.aa.aln.fasta) | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ND2.trimmed.nt.fasta) |
+| COX1 | [Protein FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/COX1.aa.aln.fasta) | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/COX1.trimmed.nt.fasta) |
+| COX2 | [Protein FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/COX2.aa.aln.fasta) | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/COX2.trimmed.nt.fasta) |
+| ATP8 | [Protein FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ATP8.aa.aln.fasta) | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ATP8.trimmed.nt.fasta) |
+| ATP6 | [Protein FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ATP6.aa.aln.fasta) | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ATP6.trimmed.nt.fasta) |
+| COX3 | [Protein FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/COX3.aa.aln.fasta) | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/COX3.trimmed.nt.fasta) |
+| ND3 | [Protein FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ND3.aa.aln.fasta) | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ND3.trimmed.nt.fasta) |
+| ND4L | [Protein FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ND4L.aa.aln.fasta) | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ND4L.trimmed.nt.fasta) |
+| ND4 | [Protein FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ND4.aa.aln.fasta) | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ND4.trimmed.nt.fasta) |
+| ND5 | [Protein FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ND5.aa.aln.fasta) | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ND5.trimmed.nt.fasta) |
+| ND6 | [Protein FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ND6.aa.aln.fasta) | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/ND6.trimmed.nt.fasta) |
+| CYTB | [Protein FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/CYTB.aa.aln.fasta) | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/CYTB.trimmed.nt.fasta) |
+| rrnS | [Nucleotide FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/rrnS.nt.aln.fasta) | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/rrnS.trimmed.nt.fasta) |
+| rrnL | [Nucleotide FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/rrnL.nt.aln.fasta) | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/run4/genes/rrnL.trimmed.nt.fasta) |
+
+</details>
+
+<details>
+<summary>Additional analyses of taxon sampling (80, 94 and 106 terminals)</summary>
+
+We tested how reference sampling affected the mitochondrial tree. Each dataset was aligned and trimmed independently.
+
+**80 terminals** · We removed 12 references from the main dataset.
+
+| Analysis | Sites | Alignment | Tree | Partitions (NEXUS) |
+|---|---:|---|---|---|
+| 13 proteins, PMSF | 3,671 | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda/aa.fasta) | [Newick](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda/aa_pmsf_best.treefile) | Single mixture model |
+| 13 proteins, partitioned | 3,671 | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda/aa.fasta) | [Newick](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda/aa_best.treefile) | [Input](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda/aa.partitions.nex) · [Selected](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda/aa.best_scheme.nex) |
+| Codon positions 1 and 2 plus rRNAs | 9,591 | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda/nt12.fasta) | [Newick](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda/nt12_best.treefile) | [Input](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda/nt12.partitions.nex) · [Selected](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda/nt12.best_scheme.nex) |
+
+**94 terminals** · We removed the same 12 references and added 14 Ranoidea outside Microhylidae.
+
+| Analysis | Sites | Alignment | Tree | Partitions (NEXUS) |
+|---|---:|---|---|---|
+| 13 proteins, PMSF | 3,609 | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda_ranoides/aa.fasta) | [Newick](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda_ranoides/aa_pmsf_best.treefile) | Single mixture model |
+| 13 proteins, partitioned | 3,609 | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda_ranoides/aa.fasta) | [Newick](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda_ranoides/aa_best.treefile) | [Input](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda_ranoides/aa.partitions.nex) · [Selected](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda_ranoides/aa.best_scheme.nex) |
+| Codon positions 1 and 2 plus rRNAs | 9,563 | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda_ranoides/nt12.fasta) | [Newick](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda_ranoides/nt12_best.treefile) | [Input](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda_ranoides/nt12.partitions.nex) · [Selected](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/poda_ranoides/nt12.best_scheme.nex) |
+
+**106 terminals** · We added the 14 Ranoidea to the full dataset.
+
+| Analysis | Sites | Alignment | Tree | Partitions (NEXUS) |
+|---|---:|---|---|---|
+| 13 proteins, PMSF | 3,685 | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/ranoides/aa.fasta) | [Newick](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/ranoides/aa_pmsf_best.treefile) | Single mixture model |
+| 13 proteins, partitioned | 3,685 | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/ranoides/aa.fasta) | [Newick](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/ranoides/aa_best.treefile) | [Input](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/ranoides/aa.partitions.nex) · [Selected](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/ranoides/aa.best_scheme.nex) |
+| Codon positions 1 and 2 plus rRNAs | 9,848 | [FASTA](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/ranoides/nt12.fasta) | [Newick](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/ranoides/nt12_best.treefile) | [Input](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/ranoides/nt12.partitions.nex) · [Selected](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/data/phylogeny/sensitivity_20261208/ranoides/nt12.best_scheme.nex) |
+
+</details>
+
+## Figures
+
+[![Maximum-likelihood tree of 92 anurans based on 13 mitochondrial proteins](figures/phylogeny-pmsf.png)](figures/phylogeny-pmsf.png)
+
+*Figure 5. Filled circles mark branches with SH-aLRT ≥ 80% and UFBoot ≥ 95%. The panel on the right shows the A+T content of protein-coding genes.*
+
+### Main figures
+
+| Figure | Description | Download |
+|---|---|---|
+| [1](figures/circular-maps.png) | Circular maps of the five mitogenomes with read-supported junctions | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/circular-maps.png) |
+| [2](figures/gene-organization.png) | Mitochondrial gene order across the twelve species | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/gene-organization.png) |
+| [3](figures/base-composition.png) | A+T content, AT skew and GC skew by gene | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/base-composition.png) |
+| [4](figures/gene-variability.png) | Nucleotide and amino acid variation within Microhylidae and Hylidae | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/gene-variability.png) |
+| [5](figures/phylogeny-pmsf.png) | Maximum-likelihood tree of 92 anurans under the PMSF model | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/phylogeny-pmsf.png) |
+
+### Supplementary figures
+
+| Figure | Description | Download |
+|---|---|---|
+| [S1](figures/start-stop-codons.png) | Start and stop codons | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/start-stop-codons.png) |
+| [S2](figures/codon-usage.png) | Relative synonymous codon usage | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/codon-usage.png) |
+| [S3](figures/dnds.png) | Estimates of dN/dS by gene and maximum branch dS | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/dnds.png) |
+| [S4](figures/phylogeny-nt12.png) | Tree from codon positions 1 and 2 plus rRNA genes | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/phylogeny-nt12.png) |
+| [S5](figures/phylogeny-aa.png) | Tree from the partitioned amino acid alignment | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/phylogeny-aa.png) |
+| [S6](figures/phylogeny-nt.png) | Tree from all codon positions plus rRNA genes | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/phylogeny-nt.png) |
+| [S7](figures/map-079.png) | Circular map of *Sphaenorhynchus palustris* | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/map-079.png) |
+| [S8](figures/map-269.png) | Circular map of *Chiasmocleis gnoma* | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/map-269.png) |
+| [S9](figures/map-341.png) | Circular map of *Dasypops schirchi* | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/map-341.png) |
+| [S10](figures/map-342.png) | Circular map of *Stereocyclops incrassatus* | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/map-342.png) |
+| [S11](figures/map-355.png) | Circular map of *Stereocyclops histrio* | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/map-355.png) |
+| [S12](figures/workflow.png) | Assembly, validation and annotation workflow | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/workflow.png) |
+| [S13](figures/pairwise-identity.png) | Pairwise sequence identity among the twelve specimens | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/pairwise-identity.png) |
+
 ## Workflow
 
 1. **Sequencing.** We generated 99,532,343 read pairs by low-coverage whole-genome sequencing on an Illumina NovaSeq X (2 × 150 bp).
@@ -65,7 +171,7 @@ The [analysis script guide](scripts/README.md) links each step to its source fil
 
 The [downloads](#downloads) include all 13 curated records. The [sequence manifest](curated_versions/CURRENT_VERSIONS.tsv) lists the file paths and SHA-256 checksums for the annotated GenBank files. Identifiers such as `sample079` are local to this study.
 
-We plan to deposit the raw reads in the NCBI Sequence Read Archive and the annotated sequences in GenBank. Accession numbers are pending. Alignments and tree files are available from the corresponding authors on request.
+We plan to deposit the raw reads in the NCBI Sequence Read Archive and the annotated sequences in GenBank. Accession numbers are pending.
 
 ## Contact
 

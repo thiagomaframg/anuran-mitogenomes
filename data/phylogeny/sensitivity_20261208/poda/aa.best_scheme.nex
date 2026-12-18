@@ -1,0 +1,10 @@
+#nexus
+begin sets;
+  charset ND1_ND2_ATP8_ATP6_ND3_ND4L_ND4_ND5 = 1-319  320-662  1402-1446  1447-1672  1933-2044  2045-2143  2144-2594  2595-3193;
+  charset COX1_COX2_COX3_CYTB = 663-1173  1174-1401  1673-1932  3356-3671;
+  charset ND6 = 3194-3355;
+  charpartition mymodels =
+    mtVer+F+R7: ND1_ND2_ATP8_ATP6_ND3_ND4L_ND4_ND5,
+    mtMAM+R6: COX1_COX2_COX3_CYTB,
+    mtVer+F+R6: ND6;
+end;

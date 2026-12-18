@@ -1,0 +1,28 @@
+#nexus
+begin sets;
+  charset ND1_pos1_COX2_pos1_COX3_pos1_CYTB_pos1 = 1-612\2  2267-2714\2  3235-3754\2  6589-7218\2;
+  charset ND1_pos2_COX3_pos2_ND3_pos2_CYTB_pos2 = 2-612\2  3236-3754\2  3756-3980\2  6590-7218\2;
+  charset ND2_pos1_ATP8_pos1_ND4_pos1_ND5_pos1 = 613-1244\2  2715-2784\2  4167-5068\2  5069-6266\2;
+  charset ND2_pos2_ATP8_pos2_ATP6_pos2_ND4L_pos2_ND4_pos2_ND5_pos2 = 614-1244\2  2716-2784\2  2786-3234\2  3982-4166\2  4168-5068\2  5070-6266\2;
+  charset COX1_pos1 = 1245-2266\2;
+  charset COX1_pos2 = 1246-2266\2;
+  charset COX2_pos2 = 2268-2714\2;
+  charset ATP6_pos1_ND3_pos1_ND4L_pos1 = 2785-3234\2  3755-3980\2  3981-4166\2;
+  charset ND6_pos1 = 6267-6588\2;
+  charset ND6_pos2 = 6268-6588\2;
+  charset rrnS = 7219-8109;
+  charset rrnL = 8110-9563;
+  charpartition mymodels =
+    SYM+R8: ND1_pos1_COX2_pos1_COX3_pos1_CYTB_pos1,
+    TIM+F+R5: ND1_pos2_COX3_pos2_ND3_pos2_CYTB_pos2,
+    GTR+F+R8: ND2_pos1_ATP8_pos1_ND4_pos1_ND5_pos1,
+    GTR+F+R5: ND2_pos2_ATP8_pos2_ATP6_pos2_ND4L_pos2_ND4_pos2_ND5_pos2,
+    SYM+I+G4: COX1_pos1,
+    TVM+F+R4: COX1_pos2,
+    TPM3+F+R4: COX2_pos2,
+    GTR+F+I+G4: ATP6_pos1_ND3_pos1_ND4L_pos1,
+    TIM2+F+I+G4: ND6_pos1,
+    GTR+F+R5: ND6_pos2,
+    GTR+F+R7: rrnS,
+    TIM2+F+R10: rrnL;
+end;

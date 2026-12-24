@@ -27,7 +27,7 @@ The eleven single-contig assemblies share the same gene order. In *Phyllodytes m
 
 ![Mitochondrial gene maps for twelve anurans, with separate rows for the two contigs of Phyllodytes maculosus](figures/gene-organization.png)
 
-*Arrows show the direction of transcription. The maps align at the start of the 12S rRNA gene (rrnS). Block B of P. maculosus lacks rrnS and begins at its own first base.*
+*Arrows show the direction of transcription. The maps align at the start of the 12S rRNA gene (rrnS). Block B of P. maculosus lacks rrnS and begins at its own first base. The asterisk marks a circular sequence with an undetermined number of repeat copies. The figures use [newer assemblies](#figures) than the table below.*
 
 ## Specimens and assemblies
 
@@ -57,7 +57,7 @@ Length and A+T content refer to the retained sequence in each row. For unresolve
 
 ## Alignments and phylogenetic trees
 
-The main analysis combines our 12 specimens with 80 GenBank records. **Figure 5** shows the maximum-likelihood tree inferred from 13 mitochondrial proteins under the mtZOA+C20+F+G model with the PMSF approximation. The partitioned protein analysis uses the same alignment.
+The main analysis combines our 12 specimens with 80 GenBank records. **Figure 7** shows the maximum-likelihood tree inferred from 13 mitochondrial proteins under the mtZOA+C20+F+G model with the PMSF approximation. The partitioned protein analysis uses the same alignment.
 
 | Analysis | Sites | Alignment | Tree | Partitions (NEXUS) |
 |---|---:|---|---|---|
@@ -127,19 +127,24 @@ We tested how reference sampling affected the mitochondrial tree. Each dataset w
 
 ## Figures
 
+> [!NOTE]
+> The figures use the assemblies and phylogenetic analyses revised on 24 December 2026. The sequences, alignments and trees available for download here are still the previous versions. Sequence lengths therefore differ for *Chiasmocleis schubarti*, *Chiasmocleis veracruz*, *Nyctimantis brunoi*, *Phyllodytes maculosus* (A), *Phyllodytes melanomystax* and *Trachycephalus mesophaeus*, and *C. schubarti* is now represented as circular, with an undetermined repeat copy number.
+
 [![Maximum-likelihood tree of 92 anurans based on 13 mitochondrial proteins](figures/phylogeny-pmsf.png)](figures/phylogeny-pmsf.png)
 
-*Figure 5. Filled circles mark branches with SH-aLRT ≥ 80% and UFBoot ≥ 95%. The panel on the right shows the A+T content of protein-coding genes.*
+*Figure 7. Filled circles mark branches with SH-aLRT ≥ 80% and UFBoot ≥ 95%. The twelve specimens from this study appear in bold orange.*
 
 ### Main figures
 
 | Figure | Description | Download |
 |---|---|---|
-| [1](figures/circular-maps.png) | Circular maps of the five mitogenomes with read-supported junctions | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/circular-maps.png) |
-| [2](figures/gene-organization.png) | Mitochondrial gene order across the twelve species | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/gene-organization.png) |
-| [3](figures/base-composition.png) | A+T content, AT skew and GC skew by gene | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/base-composition.png) |
-| [4](figures/gene-variability.png) | Nucleotide and amino acid variation within Microhylidae and Hylidae | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/gene-variability.png) |
-| [5](figures/phylogeny-pmsf.png) | Maximum-likelihood tree of 92 anurans under the PMSF model | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/phylogeny-pmsf.png) |
+| [1](figures/workflow.png) | Assembly, validation and annotation workflow | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/workflow.png) |
+| [2](figures/circular-comparison.png) | Gene order and gene-by-gene identity across the six sequences represented as circular | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/circular-comparison.png) |
+| [3](figures/gene-organization.png) | Mitochondrial gene order across the twelve species | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/gene-organization.png) |
+| [4](figures/pairwise-identity.png) | Pairwise sequence identity among the twelve specimens | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/pairwise-identity.png) |
+| [5](figures/base-composition.png) | A+T content, AT skew and GC skew by gene | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/base-composition.png) |
+| [6](figures/gene-variability.png) | Nucleotide and amino acid variation within Microhylidae and Hylidae | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/gene-variability.png) |
+| [7](figures/phylogeny-pmsf.png) | Maximum-likelihood tree of 92 anurans under the PMSF model | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/phylogeny-pmsf.png) |
 
 ### Supplementary figures
 
@@ -156,8 +161,7 @@ We tested how reference sampling affected the mitochondrial tree. Each dataset w
 | [S9](figures/map-341.png) | Circular map of *Dasypops schirchi* | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/map-341.png) |
 | [S10](figures/map-342.png) | Circular map of *Stereocyclops incrassatus* | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/map-342.png) |
 | [S11](figures/map-355.png) | Circular map of *Stereocyclops histrio* | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/map-355.png) |
-| [S12](figures/workflow.png) | Assembly, validation and annotation workflow | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/workflow.png) |
-| [S13](figures/pairwise-identity.png) | Pairwise sequence identity among the twelve specimens | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/pairwise-identity.png) |
+| [S12](figures/map-164.png) | Circular map of *Chiasmocleis schubarti* (repeat copy number undetermined; not a complete genome) | [PNG](https://github.com/thiagomaframg/anuran-mitogenomes/raw/refs/heads/main/figures/map-164.png) |
 
 ## Workflow
 

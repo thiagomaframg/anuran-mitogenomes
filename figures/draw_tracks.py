@@ -8,6 +8,7 @@ O anel de genes é o de figures/draw_maps.py (mesma geometria e gids). Saídas e
 """
 import csv
 import math
+import os
 import sys
 
 import matplotlib.pyplot as plt
@@ -16,7 +17,7 @@ from matplotlib.patches import Patch, Polygon
 
 import draw_maps as dm
 
-OUT = dm.ROOT / "figures" / "maps_tracks"
+OUT = dm.ROOT / "figures" / os.environ.get("TRACKS_DIR", "maps_tracks")
 WINDOW, STEP = 200, 10
 GC_C, POS_C, NEG_C = "#444444", "#e34948", "#2a78d6"
 COV_C, COV_LOW_C = "#8d99a8", "#f2c94c"
@@ -87,9 +88,11 @@ def draw(sample, rec, feats, scale):
         ring(ax, n, centers, base, np.minimum(radii, base), down, gid=f"track-{name}-down")
 
     depth, uniq = depth_of(sample, n)
-    top = int(depth.max())
+    top = peak = int(depth.max())
+    if peak > 5 * np.median(depth):  # repetição com cópias colapsadas (164): escala cortada em 3x a mediana
+        top = int(3 * np.median(depth))
     bp = np.arange(n)
-    radii = R_COV0 + (R_COV1 - R_COV0) * depth / top
+    radii = R_COV0 + (R_COV1 - R_COV0) * np.minimum(depth, top) / top
     ring(ax, n, bp, R_COV0, radii, COV_C, gid="track-depth")
     if (uniq == 0).any():
         ring(ax, n, bp, R_COV0, np.where(uniq == 0, radii, R_COV0), COV_LOW_C, zorder=2.5,
@@ -128,9 +131,11 @@ def draw(sample, rec, feats, scale):
         f"(G−C)/(G+C) of the + strand (half-height = ±{scale['skew']:.2f}):",
         f"computed from the sequence, {WINDOW} bp circular window, step {STEP} bp. Same scales in all circular maps.",
         f"Read depth per position: ring height = {top}×; dashed line = median {median:.0f}×; minimum "
-        f"{int(depth.min())}×. Reads counted individually, ≤3% mismatches.",
-        "Circular junction supported by reads. Stretches without a gene block: no feature annotated in the "
-        "GenBank record.",
+        f"{int(depth.min())}×. "
+        + (f"Peak at the collapsed repeat cut at the ring edge (maximum {peak}×)." if peak > top
+           else "Reads counted individually, ≤3% mismatches."),
+        dm.CAVEATS["en"].get(sample, "Circular junction supported by reads."),
+        "Stretches without a gene block: no feature annotated in the GenBank record.",
     ]
     for i, line in enumerate(notes):
         fig.text(0.5, 0.074 - 0.0146 * i, line, fontsize=7.4, color=dm.MUTED, ha="center")
@@ -141,7 +146,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     every = sorted(dm.CIRCULAR)
     loaded = {s: dm.load(s, "en") for s in every}
-    # escalas comuns às cinco amostras
+    # escalas comuns a todas as amostras circulares
     stats = [windows(str(loaded[s][0].seq).upper()) for s in every]
     max_dev = max(np.abs(gc - np.mean(gc)).max() for _, gc, _ in stats)
     scale = {"gc": math.ceil(max_dev * 20 + 0.2) / 20,

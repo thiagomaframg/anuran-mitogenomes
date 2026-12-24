@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extrai 13 PCGs e 2 rRNAs, alinha (MAFFT), filtra (trimAl) e monta as matrizes particionadas.
 
-Uso: python -I figures/phylogeny/build_matrices.py [run2|run3|run4]   (ambiente conda mitocurator; mafft e trimal no PATH)
+Uso: python -I figures/phylogeny/build_matrices.py [run2|run3|run4|run5]   (ambiente conda mitocurator; mafft e trimal no PATH)
 Entradas: curated_versions/CURRENT_VERSIONS.tsv, reference_table.tsv, reference_candidates.gb
 Saídas em run1/: genes/, nt.fasta, nt.partitions.nex, nt_no283ND6.*, aa.fasta, aa.partitions.nex,
 matrix_qc.tsv, genes_qc.tsv
@@ -9,11 +9,13 @@ Com "run2": as mesmas saídas em run2/, somando as referências "incluir" de ref
 (conjunto ampliado, aprovado em 2026-12-04).
 "run3": o ampliado válido (55 táxons). "run2" inclui por engano OZ555990.1, que é de peixe, e NÃO deve ser usado.
 "run4": run3 mais as referências "incluir" de reference_search_all_20261204/proposal.tsv.
+"run5": os mesmos 92 táxons da run4, com os GenBank atuais em 2026-12-24.
 Análise de sensibilidade da amostragem (2026-12-08), saídas em sensitivity_20261208/<nome>/:
 "poda" (run4 sem 12 referências), "ranoides" (run4 mais 14 Ranoidea externos a Microhylidae) e "poda_ranoides".
 """
 import csv
 import hashlib
+import os
 import re
 import shutil
 import subprocess
@@ -29,8 +31,8 @@ SENS = ("poda", "ranoides", "poda_ranoides")
 PODA = ("NC_027686.1 JX564876.1 NC_005794.2 NC_047224.1 "                      # Bufonidae
         "NC_030054.1 MT627206.1 MT627188.1 MT627178.1 NC_037380.1 "           # Dendrobatidae
         "OR416189.1 JX564897.1 NC_019999.1").split()  # Ceuthomantis, Telmatobius vellardi, Platyplectrum
-assert RUN in ("run1", "run2", "run3", "run4") + SENS, RUN
-OUT = HERE / "sensitivity_20261208" / RUN if RUN in SENS else HERE / RUN
+assert RUN in ("run1", "run2", "run3", "run4", "run5") + SENS, RUN
+OUT = HERE / "sensitivity_20261208" / RUN if RUN in SENS else HERE / os.environ.get("OUTDIR", RUN)  # OUTDIR: mesma seleção de táxons em outra pasta
 GEN = OUT / "genes"
 GEN.mkdir(parents=True, exist_ok=True)
 PCG = "ND1 ND2 COX1 COX2 ATP8 ATP6 COX3 ND3 ND4L ND4 ND5 ND6 CYTB".split()
@@ -121,7 +123,7 @@ if RUN != "run1":
             data[name], info = extract(g)
             origin[name] = ("referência", g.id)
             qc += [(name, k, *v) for k, v in info.items()]
-if RUN == "run4" or RUN in SENS:
+if RUN in ("run4", "run5") or RUN in SENS:
     extra = HERE / "reference_search_all_20261204"
     with open(extra / "proposal.tsv") as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
@@ -159,7 +161,7 @@ if "poda" in RUN:
     for t in drop:
         del data[t], origin[t]
     qc = [row for row in qc if row[0] in data]
-assert len(data) == {"run1": 38, "run2": 56, "run3": 55, "run4": 92,
+assert len(data) == {"run1": 38, "run2": 56, "run3": 55, "run4": 92, "run5": 92,
                      "poda": 80, "ranoides": 106, "poda_ranoides": 94}[RUN], len(data)
 taxa = list(data)
 

@@ -10,6 +10,7 @@ Saídas em figures/maps_tracks/depth/: <amostra>_depth.tsv e depth_summary.tsv
 """
 import csv
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -21,9 +22,9 @@ import numpy as np
 from Bio import SeqIO
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "figures" / "maps_tracks" / "depth"
+OUT = ROOT / "figures" / os.environ.get("TRACKS_DIR", "maps_tracks") / "depth"
 MINIMAP2 = "/opt/apps/minimap2/minimap2"
-SAMPLES = ["079", "269", "341", "342", "355"]
+SAMPLES = ["079", "164", "269", "341", "342", "355"]
 MAX_MISMATCH = 0.03  # NM / colunas do alinhamento (M, I, D)
 CIGAR = re.compile(r"(\d+)([MIDNSHP=X])")
 

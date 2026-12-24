@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 VERSIONS = ROOT / "curated_versions" / "CURRENT_VERSIONS.tsv"
 
 # Circular somente onde a junção é sustentada por reads (e o GenBank declara).
-CIRCULAR = {"079", "269", "341", "342", "355"}
+# 164: fechamento sustentado dos dois lados da repetição, mas número de cópias não determinado (não é completa).
+CIRCULAR = {"079", "164", "269", "341", "342", "355"}
 
 COLORS = {
     "I": "#257de0",
@@ -79,13 +80,23 @@ TEXT = {
 # Ressalvas escritas na própria figura (READMEs de curated_versions/).
 CAVEATS = {
     "pt": {
-        "211": "Core parcial; região repetitiva não resolvida.",
-        "283A": "Contig A de dois; ligação e ordem em relação ao contig B não demonstradas.",
+        "164": "Fechamento sustentado por reads dos dois lados da repetição; número de cópias não determinado (~26 kb estimados): não é completa.",
+        "211": "Parcial; número de cópias das repetições não determinado.",
+        "230": "Parcial; número de cópias das repetições não determinado; cobertura baixa perto das pontas.",
+        "284": "Parcial; tamanho não determinado (~18,7 kb estimados); junção em 16867|16868 montada à mão a partir de pares.",
+        "322": "Parcial; lacuna na região controle sem read nem par que a cruze.",
+        "348": "Parcial; número de cópias das repetições não determinado.",
+        "283A": "Contig A de dois; ligação e ordem em relação ao contig B não demonstradas. Termina em repetição de 17 bp de cópias não determinadas.",
         "283B": "Contig B de dois; ligação e ordem em relação ao contig A não demonstradas.",
     },
     "en": {
-        "211": "Partial core; repetitive region unresolved.",
-        "283A": "Contig A of two; linkage and order relative to contig B not demonstrated.",
+        "164": "Circular closure supported by reads on both sides of the control-region repeat; repeat copy number undetermined (~26 kb estimated): not a complete genome.",
+        "211": "Partial; repeat copy number undetermined.",
+        "230": "Partial; repeat copy number undetermined; low read support near the ends.",
+        "284": "Partial; total size undetermined (~18.7 kb estimated); junction at 16867|16868 joined manually from read pairs.",
+        "322": "Partial; control-region gap not crossed by any read or read pair.",
+        "348": "Partial; repeat copy number undetermined.",
+        "283A": "Contig A of two; linkage and order relative to contig B not demonstrated. Ends in a 17-bp repeat of undetermined copy number.",
         "283B": "Contig B of two; linkage and order relative to contig A not demonstrated.",
     },
 }
@@ -273,7 +284,7 @@ def draw_circular(sample, rec, feats, lang):
     ax.text(0, -0.065, fmt_bp(n, lang), fontsize=12, color=INK, ha="center", va="center")
 
     legend(ax, feats, lang, loc="lower center", bbox_to_anchor=(0.5, -0.035), ncol=3)
-    notes = [t["circ"], t["strand_circ"], t["gap"]]
+    notes = [CAVEATS[lang].get(sample, t["circ"]), t["strand_circ"], t["gap"]]
     for i, line in enumerate(notes):
         fig.text(0.5, 0.047 - 0.018 * i, line, fontsize=7.4, color=MUTED, ha="center")
     return fig

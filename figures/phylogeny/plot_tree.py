@@ -41,7 +41,7 @@ if RUN != "run1":
         FAMILY_REF |= {r["accession"].split(".")[0].replace("_", ""): r["family"].split(",")[0]
                        for r in csv.DictReader(fh, delimiter="\t")}
 OWN = set()  # genes anotados neste estudo (registro sem anotação no GenBank)
-if RUN == "run4":
+if RUN in ("run4", "run5"):
     with open(HERE / "reference_search_all_20261204" / "proposal.tsv") as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
             FAMILY_REF[r["accession"].split(".")[0].replace("_", "")] = r["family"]

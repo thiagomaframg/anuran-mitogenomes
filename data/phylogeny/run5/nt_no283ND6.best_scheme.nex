@@ -29,12 +29,12 @@ begin sets;
     TIM2+F+ASC+R5: COX1_pos3,
     TPM3+F+ASC+R4: ATP8_pos3,
     TN+F+R6: ATP6_pos3_COX3_pos3,
-    TIM2+F+ASC+R4: ND4L_pos3,
+    GTR+F+ASC+R4: ND4L_pos3,
     TN+F+R5: ND4_pos3,
     TIM2+F+I+G4: ND6_pos1,
     GTR+F+R4: ND6_pos2,
     TN+F+ASC+R5: ND6_pos3,
-    TIM3+F+R5: CYTB_pos3,
+    TPM3+F+R5: CYTB_pos3,
     GTR+F+R6: rrnS,
     GTR+F+R7: rrnL;
 end;

@@ -68,7 +68,7 @@ def concentric():
 
 
 def linear_overview():
-    order = ["079", "230", "211", "283A", "283B", "284", "322", "269", "164", "348", "341", "342", "355"]
+    order = ["079", "230", "211", "284", "322", "269", "164", "348", "341", "342", "355", "283A", "283B"]  # dois contigs por último
     names = {"283A": "Phyllodytes maculosus (283, block A)", "283B": "Phyllodytes maculosus (283, block B)"}
     fig, ax = plt.subplots(figsize=(13, 8.2))
     present = set()
